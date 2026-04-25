@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kl — Facebook Ads Weekly Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      kl Ads
+    </div>
+    <div class="report-title">Weekly Performance Dashboard</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Reporting</div>
+    <div class="nav-item active" data-section="overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Overview
+    </div>
+    <div class="nav-item" data-section="leadgen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Lead Generation
+    </div>
+    <div class="nav-item" data-section="awareness">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      Reach &amp; Awareness
+    </div>
+    <div class="nav-section-label">Campaigns</div>
+    <div class="nav-item" data-section="campaigns">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+      All Campaigns
+    </div>
+    <div class="nav-section-label">Insights</div>
+    <div class="nav-item" data-section="alerts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      Alerts &amp; Actions
+    </div>
+    <div class="nav-item" data-section="recommendations">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Recommendations
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    Data source: Excel Upload<br>
+    Generated: 24 Apr 2026
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════════════════ -->
+<header class="header">
+  <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <h1 class="header-title" id="pageTitle">Overview</h1>
+  <div class="header-spacer"></div>
+  <div class="header-search">
+    <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="Search campaigns…" aria-label="Search campaigns">
+  </div>
+  <div class="header-controls">
+    <select class="header-select" id="typeFilter">
+      <option value="all">All Types</option>
+      <option value="awareness">Awareness</option>
+      <option value="lead_gen">Lead Gen</option>
+      <option value="engagement">Engagement</option>
+      <option value="traffic">Traffic</option>
+    </select>
+    <select class="header-select" id="weekSelector">
+      <option value="current">Current Week</option>
+      <option value="previous">Previous Week</option>
+    </select>
+    <span class="week-label" id="weekLabel">Apr 13 – Apr 19, 2026</span>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════
+     MAIN
+════════════════════════════════════════════════════════ -->
+<main class="main">
+<div class="content">
+
+<!-- ════════════════ OVERVIEW ════════════════ -->
+<section class="section active" id="section-overview">
+
+  <!-- [1] KPI CARDS -->
+  <div class="kpi-grid" id="kpiGrid">
+
+    <!-- Spend -->
+    <div class="kpi-wrapper fade-up" style="animation-delay:0ms">
+      <div class="kpi-card" id="kpi-spend">
+        <div class="kpi-front">
+          <div class="kpi-label">Total Spend</div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kv-spend">$0</div>
+            <div class="kpi-sparkline-wrap"><svg id="spark-spend" width="56" height="28"></svg></div>
+          </div>
+          <div class="kpi-comparison" id="kcomp-spend">vs — last week</div>
+          <div class="kpi-secondary">AUD · 7-day total</div>
+          <div id="kdelta-spend" class="delta-pill neutral" style="margin-top:6px">—</div>
+        </div>
+        <div class="kpi-back">
+          <div class="kpi-back-row"><span class="kpi-back-label">Current</span><span class="kpi-back-val" id="kb-spend-curr">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Previous</span><span class="kpi-back-val" id="kb-spend-prev">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change $</span><span class="kpi-back-val" id="kb-spend-abs">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change %</span><span class="kpi-back-val" id="kb-spend-pct">—</span></div>
+        </div>
+      </div>
+      <button class="insight-trigger" onclick="toggleInsight('spend')">💬 What does this mean?</button>
+      <div class="insight-panel" id="insight-spend"><div class="insight-panel-inner" id="insight-text-spend"></div></div>
+    </div>
+
+    <!-- Leads -->
+    <div class="kpi-wrapper fade-up" style="animation-delay:50ms">
+      <div class="kpi-card" id="kpi-leads">
+        <div class="kpi-front">
+          <div class="kpi-label">Leads</div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kv-leads">0</div>
+            <div class="kpi-sparkline-wrap"><svg id="spark-leads" width="56" height="28"></svg></div>
+          </div>
+          <div class="kpi-comparison" id="kcomp-leads">vs — last week</div>
+          <div class="kpi-secondary" id="ksec-leads">— campaigns generating leads</div>
+          <div id="kdelta-leads" class="delta-pill neutral" style="margin-top:6px">—</div>
+        </div>
+        <div class="kpi-back">
+          <div class="kpi-back-row"><span class="kpi-back-label">Current</span><span class="kpi-back-val" id="kb-leads-curr">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Previous</span><span class="kpi-back-val" id="kb-leads-prev">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change #</span><span class="kpi-back-val" id="kb-leads-abs">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change %</span><span class="kpi-back-val" id="kb-leads-pct">—</span></div>
+        </div>
+      </div>
+      <button class="insight-trigger" onclick="toggleInsight('leads')">💬 What does this mean?</button>
+      <div class="insight-panel" id="insight-leads"><div class="insight-panel-inner" id="insight-text-leads"></div></div>
+    </div>
+
+    <!-- CPL -->
+    <div class="kpi-wrapper fade-up" style="animation-delay:100ms">
+      <div class="kpi-card" id="kpi-cpl">
+        <div class="kpi-front">
+          <div class="kpi-label">Cost per Lead</div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kv-cpl">$0</div>
+            <div class="kpi-sparkline-wrap"><svg id="spark-cpl" width="56" height="28"></svg></div>
+          </div>
+          <div class="kpi-comparison" id="kcomp-cpl">vs — last week</div>
+          <div class="kpi-secondary">Target: &lt;$10 | Benchmark: ✅ Strong</div>
+          <div id="kdelta-cpl" class="delta-pill neutral" style="margin-top:6px">—</div>
+        </div>
+        <div class="kpi-back">
+          <div class="kpi-back-row"><span class="kpi-back-label">Current</span><span class="kpi-back-val" id="kb-cpl-curr">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Previous</span><span class="kpi-back-val" id="kb-cpl-prev">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change $</span><span class="kpi-back-val" id="kb-cpl-abs">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change %</span><span class="kpi-back-val" id="kb-cpl-pct">—</span></div>
+        </div>
+      </div>
+      <button class="insight-trigger" onclick="toggleInsight('cpl')">💬 What does this mean?</button>
+      <div class="insight-panel" id="insight-cpl"><div class="insight-panel-inner" id="insight-text-cpl"></div></div>
+    </div>
+
+    <!-- CPM -->
+    <div class="kpi-wrapper fade-up" style="animation-delay:150ms">
+      <div class="kpi-card" id="kpi-cpm">
+        <div class="kpi-front">
+          <div class="kpi-label">CPM</div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kv-cpm">$0</div>
+            <div class="kpi-sparkline-wrap"><svg id="spark-cpm" width="56" height="28"></svg></div>
+          </div>
+          <div class="kpi-comparison" id="kcomp-cpm">vs — last week</div>
+          <div class="kpi-secondary">Avg across all active campaigns</div>
+          <div id="kdelta-cpm" class="delta-pill neutral" style="margin-top:6px">—</div>
+        </div>
+        <div class="kpi-back">
+          <div class="kpi-back-row"><span class="kpi-back-label">Current</span><span class="kpi-back-val" id="kb-cpm-curr">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Previous</span><span class="kpi-back-val" id="kb-cpm-prev">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change $</span><span class="kpi-back-val" id="kb-cpm-abs">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change %</span><span class="kpi-back-val" id="kb-cpm-pct">—</span></div>
+        </div>
+      </div>
+      <button class="insight-trigger" onclick="toggleInsight('cpm')">💬 What does this mean?</button>
+      <div class="insight-panel" id="insight-cpm"><div class="insight-panel-inner" id="insight-text-cpm"></div></div>
+    </div>
+
+    <!-- Reach -->
+    <div class="kpi-wrapper fade-up" style="animation-delay:200ms">
+      <div class="kpi-card" id="kpi-reach">
+        <div class="kpi-front">
+          <div class="kpi-label">Reach</div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kv-reach">0</div>
+            <div class="kpi-sparkline-wrap"><svg id="spark-reach" width="56" height="28"></svg></div>
+          </div>
+          <div class="kpi-comparison" id="kcomp-reach">vs — last week</div>
+          <div class="kpi-secondary">Unique Accounts Center accounts</div>
+          <div id="kdelta-reach" class="delta-pill neutral" style="margin-top:6px">—</div>
+        </div>
+        <div class="kpi-back">
+          <div class="kpi-back-row"><span class="kpi-back-label">Current</span><span class="kpi-back-val" id="kb-reach-curr">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Previous</span><span class="kpi-back-val" id="kb-reach-prev">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change #</span><span class="kpi-back-val" id="kb-reach-abs">—</span></div>
+          <div class="kpi-back-row"><span class="kpi-back-label">Change %</span><span class="kpi-back-val" id="kb-reach-pct">—</span></div>
+        </div>
+      </div>
+      <button class="insight-trigger" onclick="toggleInsight('reach')">💬 What does this mean?</button>
+      <div class="insight-panel" id="insight-reach"><div class="insight-panel-inner" id="insight-text-reach"></div></div>
+    </div>
+
+  </div><!-- /kpi-grid -->
+
+  <!-- [2] WEEKLY SUMMARY -->
+  <div class="summary-card fade-up" style="animation-delay:250ms">
+    <div class="summary-card-header">
+      <div style="flex:1">
+        <div class="summary-card-title" id="summaryTitle">📋 Weekly Summary — <span id="summaryWeekLabel"></span></div>
+        <div class="summary-card-body">
+          <span id="summaryText"></span><span class="cursor" id="summaryCursor"></span>
+        </div>
+      </div>
+      <div class="quick-stats" id="quickStats"></div>
+    </div>
+  </div>
+
+  <!-- [3] CHARTS ROW -->
+  <div class="charts-row">
+
+    <!-- Chart 1: CPL Trend -->
+    <div class="chart-card fade-up" style="animation-delay:300ms">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Cost per Lead Trend</div>
+          <div class="chart-subtitle">True lead-gen CPL — weekly data</div>
+        </div>
+        <div class="toggle-group" id="cplToggle">
+          <button class="toggle-btn active" data-view="daily" onclick="setCplView(this,'daily')">Daily</button>
+          <button class="toggle-btn" data-view="weekly" onclick="setCplView(this,'weekly')">Weekly</button>
+        </div>
+      </div>
+      <div class="chart-container"><canvas id="cplChart"></canvas></div>
+      <div class="chart-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#10B981"></span>True CPL (AUD)</div>
+        <div class="legend-item"><span class="legend-dash" style="color:#4F6EF7"></span>Daily Leads</div>
+      </div>
+    </div>
+
+    <!-- Chart 2: Campaign Performance -->
+    <div class="chart-card fade-up" style="animation-delay:350ms">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Campaign Performance</div>
+          <div class="chart-subtitle">Spend vs Leads vs CPM by campaign</div>
+        </div>
+        <div class="toggle-group" id="campToggle">
+          <button class="toggle-btn" data-metric="spend" onclick="setCampMetric(this,'spend')">Spend</button>
+          <button class="toggle-btn" data-metric="leads" onclick="setCampMetric(this,'leads')">Leads</button>
+          <button class="toggle-btn active" data-metric="cpm" onclick="setCampMetric(this,'cpm')">CPM</button>
+        </div>
+      </div>
+      <div class="chart-container"><canvas id="campChart"></canvas></div>
+    </div>
+
+  </div><!-- /charts-row -->
+
+  <!-- [4] REACH & AWARENESS SNAPSHOT -->
+  <div class="metrics-section-label">📡 Reach &amp; Awareness Snapshot</div>
+
+  <div class="snapshot-grid">
+
+    <!-- Impressions -->
+    <div class="snapshot-card fade-up" style="animation-delay:400ms">
+      <div class="snapshot-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="snapshot-label">Impressions</div>
+      <div class="snapshot-value" id="sv-impr">0</div>
+      <div id="sdelta-impr" class="delta-pill neutral">—</div>
+      <div class="snapshot-comparison" id="scomp-impr">vs —</div>
+      <div class="mini-bars" id="mbars-impr">
+        <div class="mini-bar-row">
+          <span class="mini-bar-label">Now</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill mini-bar-current" id="mbar-impr-curr" style="width:0"></div></div>
+          <span class="mini-bar-val" id="mval-impr-curr">—</span>
+        </div>
+        <div class="mini-bar-row">
+          <span class="mini-bar-label">Prev</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill mini-bar-previous" id="mbar-impr-prev" style="width:0"></div></div>
+          <span class="mini-bar-val" id="mval-impr-prev">—</span>
+        </div>
+      </div>
+      <div class="snapshot-secondary">Total ad impressions served</div>
+      <button class="insight-trigger" onclick="toggleInsight('impressions')">💬 What does this mean?</button>
+      <div class="insight-panel" id="insight-impressions"><div class="insight-panel-inner" id="insight-text-impressions"></div></div>
+    </div>
+
+    <!-- Frequency -->
+    <div class="snapshot-card fade-up" style="animation-delay:460ms">
+      <div class="snapshot-icon" style="background:rgba(16,185,129,0.1);color:var(--success)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </div>
+      <div class="snapshot-label">Avg Frequency</div>
+      <div class="snapshot-value" id="sv-freq">0</div>
+      <div id="sdelta-freq" class="delta-pill neutral">—</div>
+      <div class="snapshot-comparison" id="scomp-freq">vs —</div>
+      <div class="mini-bars">
+        <div class="mini-bar-row">
+          <span class="mini-bar-label">Now</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill mini-bar-current" id="mbar-freq-curr" style="width:0"></div></div>
+          <span class="mini-bar-val" id="mval-freq-curr">—</span>
+        </div>
+        <div class="mini-bar-row">
+          <span class="mini-bar-label">Prev</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill mini-bar-previous" id="mbar-freq-prev" style="width:0"></div></div>
+          <span class="mini-bar-val" id="mval-freq-prev">—</span>
+        </div>
+      </div>
+      <div class="snapshot-secondary">Times each account saw an ad</div>
+      <button class="insight-trigger" onclick="toggleInsight('frequency')">💬 What does this mean?</button>
+      <div class="insight-panel" id="insight-frequency"><div class="insight-panel-inner" id="insight-text-frequency"></div></div>
+    </div>
+
+    <!-- Link Clicks -->
+    <div class="snapshot-card fade-up" style="animation-delay:520ms">
+      <div class="snapshot-icon" style="background:rgba(245,158,11,0.1);color:var(--warning)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </div>
+      <div class="snapshot-label">Link Clicks</div>
+      <div class="snapshot-value" id="sv-lc">0</div>
+      <div id="sdelta-lc" class="delta-pill neutral">—</div>
+      <div class="snapshot-comparison" id="scomp-lc">vs —</div>
+      <div class="mini-bars">
+        <div class="mini-bar-row">
+          <span class="mini-bar-label">Now</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill mini-bar-current" id="mbar-lc-curr" style="width:0"></div></div>
+          <span class="mini-bar-val" id="mval-lc-curr">—</span>
+        </div>
+        <div class="mini-bar-row">
+          <span class="mini-bar-label">Prev</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill mini-bar-previous" id="mbar-lc-prev" style="width:0"></div></div>
+          <span class="mini-bar-val" id="mval-lc-prev">—</span>
+        </div>
+      </div>
+      <div class="snapshot-secondary">Clicks to destination URL</div>
+      <button class="insight-trigger" onclick="toggleInsight('linkClicks')">💬 What does this mean?</button>
+      <div class="insight-panel" id="insight-linkClicks"><div class="insight-panel-inner" id="insight-text-linkClicks"></div></div>
+    </div>
+
+    <!-- Landing Page Views -->
+    <div class="snapshot-card fade-up" style="animation-delay:580ms">
+      <div class="snapshot-icon" style="background:rgba(139,92,246,0.1);color:var(--accent-purple)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="snapshot-label">Landing Page Views</div>
+      <div class="snapshot-value" id="sv-lpv">0</div>
+      <div id="sdelta-lpv" class="delta-pill neutral">—</div>
+      <div class="snapshot-comparison" id="scomp-lpv">vs —</div>
+      <div class="mini-bars">
+        <div class="mini-bar-row">
+          <span class="mini-bar-label">Now</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill mini-bar-current" id="mbar-lpv-curr" style="width:0"></div></div>
+          <span class="mini-bar-val" id="mval-lpv-curr">—</span>
+        </div>
+        <div class="mini-bar-row">
+          <span class="mini-bar-label">Prev</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill mini-bar-previous" id="mbar-lpv-prev" style="width:0"></div></div>
+          <span class="mini-bar-val" id="mval-lpv-prev">—</span>
+        </div>
+      </div>
+      <div class="snapshot-secondary">Full page loads after click</div>
+      <button class="insight-trigger" onclick="toggleInsight('landingPageViews')">💬 What does this mean?</button>
+      <div class="insight-panel" id="insight-landingPageViews"><div class="insight-panel-inner" id="insight-text-landingPageViews"></div></div>
+    </div>
+
+  </div><!-- /snapshot-grid -->
+
+  <!-- [5] REACH & AWARENESS SUMMARY -->
+  <div class="reach-summary-card fade-up" style="animation-delay:640ms">
+    <div class="reach-summary-inner">
+      <div class="reach-summary-left">
+        <div class="reach-summary-title">📡 Reach &amp; Awareness — Week-on-Week Analysis</div>
+        <div class="reach-summary-subtitle" id="reachSubtitle">Apr 6–12 → Apr 13–19, 2026</div>
+        <div class="reach-summary-body" id="reachSummaryText"></div>
+      </div>
+      <div class="reach-summary-right">
+        <table class="wow-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Prev</th>
+              <th>Current</th>
+              <th>Δ</th>
+            </tr>
+          </thead>
+          <tbody id="wowTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- [6] SPEND & REACH TREND -->
+  <div class="chart-card chart-card-full fade-up" style="animation-delay:700ms">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Spend &amp; Reach Trend</div>
+        <div class="chart-subtitle">All weeks in dataset</div>
+      </div>
+    </div>
+    <div class="chart-container" style="height:300px"><canvas id="trendChart"></canvas></div>
+    <div class="chart-legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#4F6EF7"></span>Total Spend (AUD)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#10B981"></span>Total Reach</div>
+      <div class="legend-item"><span class="legend-dash" style="color:#F59E0B"></span>Leads</div>
+    </div>
+  </div>
+
+</section><!-- /overview -->
+
+<!-- ════════════════ LEAD GENERATION ════════════════ -->
+<section class="section" id="section-leadgen">
+  <div class="section-heading">Lead Generation</div>
+  <div class="section-subheading">Performance of lead-generating campaigns — quiz instant forms</div>
+
+  <div class="charts-row" style="margin-bottom:20px">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div><div class="chart-title">CPL by Campaign — Weekly</div><div class="chart-subtitle">Cost per lead trend per active campaign</div></div>
+      </div>
+      <div class="chart-container"><canvas id="chart4"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div><div class="chart-title">Lead Volume Comparison</div><div class="chart-subtitle">Leads by campaign — current vs previous</div></div>
+      </div>
+      <div class="chart-container"><canvas id="chart5"></canvas></div>
+    </div>
+  </div>
+
+  <div id="leadgenCards" class="campaigns-grid"></div>
+</section>
+
+<!-- ════════════════ REACH & AWARENESS ════════════════ -->
+<section class="section" id="section-awareness">
+  <div class="section-heading">Reach &amp; Awareness</div>
+  <div class="section-subheading">Reach and impression trends across awareness campaigns</div>
+
+  <div class="charts-row" style="margin-bottom:20px">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div><div class="chart-title">Reach Growth</div><div class="chart-subtitle">Total reach + impressions per week</div></div>
+      </div>
+      <div class="chart-container"><canvas id="chart6"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div><div class="chart-title">CPM Trend</div><div class="chart-subtitle">Blended CPM across all weeks</div></div>
+      </div>
+      <div class="chart-container"><canvas id="chart7"></canvas></div>
+    </div>
+  </div>
+
+  <div id="awarenessCards" class="campaigns-grid"></div>
+</section>
+
+<!-- ════════════════ ALL CAMPAIGNS ════════════════ -->
+<section class="section" id="section-campaigns">
+  <div class="section-heading">All Campaigns</div>
+  <div class="section-subheading">Full campaign performance table with sorting, filtering and search</div>
+
+  <div id="allCampaignCards" class="campaigns-grid" style="margin-bottom:24px"></div>
+
+  <div class="card">
+    <div class="table-controls">
+      <span style="font-size:13px;font-weight:600;color:var(--text-secondary)">Campaigns Table</span>
+      <span class="table-info" id="tableInfo">—</span>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table" id="campaignsTable">
+        <thead>
+          <tr>
+            <th onclick="sortTable(0)">Campaign</th>
+            <th onclick="sortTable(1)">Type</th>
+            <th onclick="sortTable(2)">Spend</th>
+            <th onclick="sortTable(3)">Impressions</th>
+            <th onclick="sortTable(4)">Reach</th>
+            <th onclick="sortTable(5)">Frequency</th>
+            <th onclick="sortTable(6)">CPM</th>
+            <th onclick="sortTable(7)">Leads</th>
+            <th onclick="sortTable(8)">Cost per Lead</th>
+            <th onclick="sortTable(9)">WoW Δ Spend</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<!-- ════════════════ ALERTS ════════════════ -->
+<section class="section" id="section-alerts">
+  <div class="section-heading">Alerts &amp; Actions</div>
+  <div class="section-subheading">Automated alerts from this week's performance data</div>
+  <div class="alerts-grid" id="alertsGrid"></div>
+</section>
+
+<!-- ════════════════ RECOMMENDATIONS ════════════════ -->
+<section class="section" id="section-recommendations">
+  <div class="section-heading">Recommendations</div>
+  <div class="section-subheading">Prioritised actions to improve performance this week</div>
+  <div class="recs-grid" id="recsGrid"></div>
+</section>
+
+</div><!-- /content -->
+</main><!-- /main -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
